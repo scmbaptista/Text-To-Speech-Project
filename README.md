@@ -1,77 +1,77 @@
-# VozFala — App de Texto para Voz (Text-to-Speech)
+# Vocalize — Text-to-Speech App
 
-App de navegador que converte texto escrito em áudio falado, usando a **Web Speech API**. Projeto desenvolvido em **JavaScript, HTML e CSS**, sem dependências externas nem necessidade de servidor — basta abrir o `index.html` no navegador.
+A browser app that converts typed text into spoken audio using the **Web Speech API**. Built with **JavaScript, HTML and CSS**, with no external dependencies and no server required — just open `index.html` in a browser.
 
-## Índice
+## Table of contents
 
-1. [Visão geral](#visão-geral)
-2. [Funcionalidades](#funcionalidades)
-3. [Como usar](#como-usar)
-4. [Estrutura do projeto](#estrutura-do-projeto)
-5. [Como foi implementado](#como-foi-implementado)
-6. [Compatibilidade com navegadores](#compatibilidade-com-navegadores)
-7. [Para documentar no CV](#para-documentar-no-cv)
+1. [Overview](#overview)
+2. [Features](#features)
+3. [How to use](#how-to-use)
+4. [Project structure](#project-structure)
+5. [How it was implemented](#how-it-was-implemented)
+6. [Browser compatibility](#browser-compatibility)
+7. [What to document on your resume](#what-to-document-on-your-resume)
 
-## Visão geral
+## Overview
 
-**O que é:** uma app de navegador que converte texto escrito em áudio falado através da Web Speech API.
+**What it is:** a browser app that converts typed text into spoken audio using the Web Speech API.
 
-**Porquê:** demonstra o uso prático de APIs do navegador, design de interface (UI) e programação do lado do cliente (client-side scripting).
+**Why build it:** it shows practical use of browser APIs, UI design, and client-side scripting.
 
-## Funcionalidades
+## Features
 
-- **Área de introdução de texto** — campo para escrever ou colar texto, com contador de caracteres e botão para limpar.
-- **Seleção de voz** — lista todas as vozes instaladas no navegador/sistema; as vozes em português aparecem em primeiro lugar.
-- **Controlos ajustáveis** — velocidade (0,5× a 2×), tom (0 a 2) e volume (0 a 100%), com o valor atual sempre visível.
-- **Controlos de reprodução** — botões **Ouvir**, **Pausar/Continuar** e **Parar**, com estados ativos/desativados conforme a fase da leitura.
-- **Feedback visual:**
-  - indicador de estado ("A falar…", "Em pausa", "Leitura concluída") com ponto pulsante e equalizador animado;
-  - painel "A ler agora" que destaca a palavra atual em tempo real e desliza automaticamente para a acompanhar.
-- **Preferências persistentes** — voz, velocidade, tom, volume e o último texto são guardados em `localStorage` e restaurados ao reabrir a app.
-- **Atalho de teclado** — `Ctrl` + `Enter` (ou `Cmd` + `Enter` no Mac) inicia a leitura.
-- **Design responsivo** — funciona em telemóvel, tablet e desktop.
+- **Text input area** — field to type or paste text, with a character counter and a clear button.
+- **Voice selection** — lists all voices installed in the browser/OS; English voices appear first.
+- **Adjustable controls** — speed (0.5× to 2×), pitch (0 to 2) and volume (0 to 100%), with the current value always visible.
+- **Playback controls** — **Listen**, **Pause/Resume** and **Stop** buttons, enabled/disabled according to the playback state.
+- **Visual feedback:**
+  - status indicator ("Speaking…", "Paused", "Reading finished") with a pulsing dot and an animated equalizer;
+  - "Now reading" panel that highlights the current word in real time and auto-scrolls to follow along.
+- **Persistent preferences** — voice, speed, pitch, volume and the last text are stored in `localStorage` and restored when the app is reopened.
+- **Keyboard shortcut** — `Ctrl` + `Enter` (or `Cmd` + `Enter` on Mac) starts playback.
+- **Responsive design** — works on mobile, tablet and desktop.
 
-## Como usar
+## How to use
 
-1. Abra o ficheiro `index.html` num navegador moderno (Chrome ou Edge recomendados).
-2. Escreva ou cole o texto na área de texto.
-3. Escolha a voz e ajuste velocidade, tom e volume ao seu gosto.
-4. Clique em **▶ Ouvir** (ou use `Ctrl`/`Cmd` + `Enter`).
-5. Use **⏸ Pausar** para interromper temporariamente e **⏹ Parar** para terminar a leitura.
+1. Open the `index.html` file in a modern browser (Chrome or Edge recommended).
+2. Type or paste text into the text area.
+3. Pick a voice and adjust speed, pitch and volume to your liking.
+4. Click **▶ Listen** (or press `Ctrl`/`Cmd` + `Enter`).
+5. Use **⏸ Pause** to pause temporarily and **⏹ Stop** to end the reading.
 
-> Nota: as vozes disponíveis dependem do navegador e do sistema operativo. Na primeira utilização, algumas vozes podem demorar alguns segundos a carregar.
+> Note: the available voices depend on the browser and operating system. On first use, some voices may take a few seconds to load.
 
-## Estrutura do projeto
+## Project structure
 
 ```
-app/
-├── index.html   # Estrutura (HTML), estilos (CSS) e lógica (JavaScript) num único ficheiro
-└── README.md    # Esta documentação
+vocalize/
+├── index.html   # Structure (HTML), styles (CSS) and logic (JavaScript) in a single file
+└── README.md    # This documentation
 ```
 
-Não há processo de build, dependências npm nem backend: a síntese de voz é feita integralmente pelo navegador.
+There is no build process, no npm dependencies and no backend: speech synthesis is performed entirely by the browser.
 
-## Como foi implementado
+## How it was implemented
 
-- **HTML** para a estrutura e **CSS** para um layout limpo e responsivo (tema escuro, grelhas flexíveis, animações CSS para o indicador de estado).
-- **JavaScript** com os objetos `SpeechSynthesis` e `SpeechSynthesisUtterance` para gerar a fala:
-  - `speechSynthesis.getVoices()` + evento `voiceschanged` para listar as vozes (incluindo carregamento assíncrono);
-  - propriedades `rate`, `pitch` e `volume` do utterance ligadas aos controlos deslizantes;
-  - evento `onboundary` (com `charIndex`) para destacar a palavra atual no painel de leitura;
-  - eventos `onend` / `onerror` para gerir o fim da leitura e erros;
-  - `speechSynthesis.pause()` / `resume()` / `cancel()` para os controlos de reprodução.
-- **Event handlers** em todos os controlos (botões, sliders, dropdown, textarea, atalho de teclado).
-- **`localStorage`** para guardar e restaurar as preferências do utilizador entre sessões.
+- **HTML** for the structure and **CSS** for a clean, responsive layout (dark theme, flexible grids, CSS animations for the status indicator).
+- **JavaScript** with the `SpeechSynthesis` and `SpeechSynthesisUtterance` objects to generate speech:
+  - `speechSynthesis.getVoices()` + the `voiceschanged` event to list voices (including asynchronous loading);
+  - the utterance's `rate`, `pitch` and `volume` properties bound to the sliders;
+  - the `onboundary` event (with `charIndex`) to highlight the current word in the reading panel;
+  - the `onend` / `onerror` events to handle playback completion and errors;
+  - `speechSynthesis.pause()` / `resume()` / `cancel()` for the playback controls.
+- **Event handlers** on every control (buttons, sliders, dropdown, textarea, keyboard shortcut).
+- **`localStorage`** to save and restore user preferences between sessions.
 
-## Compatibilidade com navegadores
+## Browser compatibility
 
-| Navegador | Suporte |
+| Browser | Support |
 |---|---|
-| Chrome / Edge | ✔ Completo (recomendado) |
-| Firefox | ✔ Suportado (destaque palavra a palavra pode variar) |
-| Safari | ✔ Suportado |
-| Navegadores antigos sem Web Speech API | ✘ A app deteta e mostra aviso |
+| Chrome / Edge | ✔ Full (recommended) |
+| Firefox | ✔ Supported (word-by-word highlighting may vary) |
+| Safari | ✔ Supported |
+| Older browsers without the Web Speech API | ✘ The app detects this and shows a warning |
 
-## Para documentar no CV
+## What to document on your resume
 
-> "Desenvolvi uma app de texto para voz baseada no navegador, usando JavaScript e a Web Speech API; funcionalidades incluem seleção de voz, controlo de velocidade/tom e definições de utilizador persistentes."
+> "Built a browser-based text-to-speech app using JavaScript and the Web Speech API; features include voice selection, rate/pitch control, and persistent user settings."

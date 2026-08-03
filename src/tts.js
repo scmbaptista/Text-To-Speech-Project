@@ -1,10 +1,10 @@
 (function(){
   "use strict";
 
-  /* Verificação de suporte */
+  /* Support check */
   if(!("speechSynthesis" in window)){
     document.getElementById("statusText").textContent =
-      "O teu navegador não suporta a Web Speech API. Experimenta o Chrome ou o Edge.";
+      "Your browser does not support the Web Speech API. Try Chrome or Edge.";
     document.getElementById("playBtn").disabled = true;
     return;
   }
@@ -34,8 +34,8 @@
   let speaking = false;
   let paused = false;
 
-  /* ---------- Persistência (localStorage) ---------- */
-  const STORE_KEY = "vozfala-prefs";
+  /* ---------- Persistence (localStorage) ---------- */
+  const STORE_KEY = "vocalize-prefs";
 
   function savePrefs(){
     try{
@@ -46,7 +46,7 @@
         volume: els.volume.value,
         text:   els.text.value
       }));
-    }catch(e){ /* armazenamento indisponível */ }
+    }catch(e){ /* storage unavailable */ }
   }
 
   function loadPrefs(){
@@ -62,16 +62,16 @@
     }catch(e){}
   }
 
-  /* ---------- Vozes ---------- */
+  /* ---------- Voices ---------- */
   function loadVoices(){
     voices = synth.getVoices();
     if(!voices.length) return;
 
-    // Vozes em português primeiro, depois as restantes
+    // English voices first, then the rest
     const sorted = [...voices].sort((a,b)=>{
-      const ap = a.lang.toLowerCase().startsWith("pt") ? 0 : 1;
-      const bp = b.lang.toLowerCase().startsWith("pt") ? 0 : 1;
-      return ap - bp || a.lang.localeCompare(b.lang) || a.name.localeCompare(b.name);
+      const ae = a.lang.toLowerCase().startsWith("en") ? 0 : 1;
+      const be = b.lang.toLowerCase().startsWith("en") ? 0 : 1;
+      return ae - be || a.lang.localeCompare(b.lang) || a.name.localeCompare(b.name);
     });
 
     els.voice.innerHTML = "";
@@ -86,14 +86,14 @@
     if(saved && sorted.some(v=>v.name === saved)){
       els.voice.value = saved;
     }else{
-      const pt = sorted.find(v=>v.lang.toLowerCase().startsWith("pt"));
-      if(pt) els.voice.value = pt.name;
+      const en = sorted.find(v=>v.lang.toLowerCase().startsWith("en"));
+      if(en) els.voice.value = en.name;
     }
   }
   loadVoices();
-  synth.onvoiceschanged = loadVoices; // alguns navegadores carregam as vozes de forma assíncrona
+  synth.onvoiceschanged = loadVoices; // some browsers load voices asynchronously
 
-  /* ---------- Feedback visual ---------- */
+  /* ---------- Visual feedback ---------- */
   function buildReader(text){
     els.reader.innerHTML = "";
     els.reader.classList.add("active");
@@ -132,11 +132,11 @@
 
   function clearReader(){
     els.reader.classList.remove("active");
-    els.reader.innerHTML = '<span class="placeholder">O texto aparecerá aqui com a palavra atual destacada durante a leitura.</span>';
+    els.reader.innerHTML = '<span class="placeholder">The text will appear here with the current word highlighted while reading.</span>';
     wordSpans = [];
   }
 
-  /* ---------- Estado / UI ---------- */
+  /* ---------- State / UI ---------- */
   function setStatus(mode, msg){
     els.status.classList.remove("speaking","paused");
     if(mode) els.status.classList.add(mode);
@@ -147,8 +147,7 @@
     els.play.disabled  = speaking && !paused;
     els.pause.disabled = !speaking;
     els.stop.disabled  = !speaking;
-    els.pause.innerHTML = paused ? "▶ Continuar" : "⏸ Pausar";
-    els.play.innerHTML  = paused ? "▶ Ouvir" : "▶ Ouvir";
+    els.pause.innerHTML = paused ? "▶ Resume" : "⏸ Pause";
   }
 
   function updateOutputs(){
@@ -159,21 +158,21 @@
 
   function updateCount(){
     const n = els.text.value.length;
-    els.charCount.textContent = n + (n === 1 ? " caractere" : " caracteres");
+    els.charCount.textContent = n + (n === 1 ? " character" : " characters");
   }
 
-  /* ---------- Fala ---------- */
+  /* ---------- Speech ---------- */
   function speak(){
-    if(paused){ synth.resume(); paused = false; setStatus("speaking","A falar…"); updateButtons(); return; }
+    if(paused){ synth.resume(); paused = false; setStatus("speaking","Speaking…"); updateButtons(); return; }
 
     const text = els.text.value.trim();
     if(!text){
-      setStatus(null, "Escreve primeiro algum texto 🙂");
+      setStatus(null, "Type some text first 🙂");
       els.text.focus();
       return;
     }
 
-    synth.cancel(); // garante que não há nada na fila
+    synth.cancel(); // make sure the queue is empty
 
     const u = new SpeechSynthesisUtterance(text);
     const v = voices.find(v => v.name === els.voice.value);
@@ -190,18 +189,18 @@
     u.onend = ()=>{
       speaking = false; paused = false;
       wordSpans.forEach(w => { w.el.classList.remove("now"); w.el.classList.add("done"); });
-      setStatus(null, "Leitura concluída ✔");
+      setStatus(null, "Reading finished ✔");
       updateButtons();
     };
     u.onerror = (e)=>{
-      if(e.error === "canceled" || e.error === "interrupted") return; // paragem manual
+      if(e.error === "canceled" || e.error === "interrupted") return; // manual stop
       speaking = false; paused = false;
-      setStatus(null, "Ocorreu um erro na leitura.");
+      setStatus(null, "An error occurred during playback.");
       updateButtons();
     };
 
     speaking = true; paused = false;
-    setStatus("speaking","A falar…");
+    setStatus("speaking","Speaking…");
     updateButtons();
     synth.speak(u);
   }
@@ -211,11 +210,11 @@
     if(paused){
       synth.resume();
       paused = false;
-      setStatus("speaking","A falar…");
+      setStatus("speaking","Speaking…");
     }else{
       synth.pause();
       paused = true;
-      setStatus("paused","Em pausa");
+      setStatus("paused","Paused");
     }
     updateButtons();
   }
@@ -224,11 +223,11 @@
     synth.cancel();
     speaking = false; paused = false;
     clearReader();
-    setStatus(null, "Parado — pronto para falar");
+    setStatus(null, "Stopped — ready to speak");
     updateButtons();
   }
 
-  /* ---------- Eventos ---------- */
+  /* ---------- Events ---------- */
   els.play.addEventListener("click", speak);
   els.pause.addEventListener("click", pauseResume);
   els.stop.addEventListener("click", stopAll);
@@ -244,12 +243,12 @@
     el.addEventListener("input", updateOutputs)
   );
 
-  // Ctrl/Cmd + Enter para ouvir
+  // Ctrl/Cmd + Enter to listen
   els.text.addEventListener("keydown", (e)=>{
     if((e.ctrlKey || e.metaKey) && e.key === "Enter"){ e.preventDefault(); speak(); }
   });
 
-  /* ---------- Arranque ---------- */
+  /* ---------- Startup ---------- */
   loadPrefs();
   updateOutputs();
   updateCount();

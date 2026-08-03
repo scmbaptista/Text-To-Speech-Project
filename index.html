@@ -1,44 +1,42 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VozFala — Texto para Voz</title>
-  <link rel="stylesheet" href="src/tts.css">
-
+<title>Vocalize — Text to Speech</title>
+<link rel="stylesheet" href="src/tts.css" />
 </head>
-
 <body>
 <div class="app">
 
   <header>
-    <div class="logo"><span class="badge">🔊</span> VozFala</div>
-    <p>Escreve ou cola texto e ouve-o em voz alta — diretamente no teu navegador.</p>
+    <div class="logo"><span class="badge">🔊</span> Vocalize</div>
+    <p>Type or paste text and hear it out loud — right in your browser.</p>
   </header>
 
-  <!-- 1. Área de introdução de texto -->
+  <!-- 1. Text input area -->
   <section class="card">
-    <h2>Texto</h2>
-    <textarea id="textInput" placeholder="Escreve ou cola aqui o texto que queres ouvir…"></textarea>
+    <h2>Text</h2>
+    <textarea id="textInput" placeholder="Type or paste here the text you want to hear…"></textarea>
     <div class="text-meta">
-      <span id="charCount">0 caracteres</span>
-      <button class="link-btn" id="clearBtn" type="button">Limpar texto</button>
+      <span id="charCount">0 characters</span>
+      <button class="link-btn" id="clearBtn" type="button">Clear text</button>
     </div>
   </section>
 
-  <!-- 2. Controlos de voz, velocidade e tom -->
+  <!-- 2. Voice, rate and pitch controls -->
   <section class="card controls">
     <div class="field">
-      <label for="voiceSelect">Voz</label>
+      <label for="voiceSelect">Voice</label>
       <select id="voiceSelect"></select>
     </div>
     <div class="sliders">
       <div class="field">
-        <label for="rate">Velocidade <output id="rateVal">1.0×</output></label>
+        <label for="rate">Speed <output id="rateVal">1.0×</output></label>
         <input type="range" id="rate" min="0.5" max="2" step="0.1" value="1">
       </div>
       <div class="field">
-        <label for="pitch">Tom <output id="pitchVal">1.0</output></label>
+        <label for="pitch">Pitch <output id="pitchVal">1.0</output></label>
         <input type="range" id="pitch" min="0" max="2" step="0.1" value="1">
       </div>
       <div class="field">
@@ -48,27 +46,27 @@
     </div>
   </section>
 
-  <!-- 3. Botões de reprodução -->
+  <!-- 3. Playback buttons -->
   <section class="card">
     <div class="actions">
-      <button class="btn btn-play" id="playBtn">▶ Ouvir</button>
-      <button class="btn btn-pause" id="pauseBtn" disabled>⏸ Pausar</button>
-      <button class="btn btn-stop" id="stopBtn" disabled>⏹ Parar</button>
+      <button class="btn btn-play" id="playBtn">▶ Listen</button>
+      <button class="btn btn-pause" id="pauseBtn" disabled>⏸ Pause</button>
+      <button class="btn btn-stop" id="stopBtn" disabled>⏹ Stop</button>
     </div>
     <div class="status" id="status">
       <span class="dot"></span>
-      <span id="statusText">Pronto para falar</span>
+      <span id="statusText">Ready to speak</span>
       <span class="eq"><span></span><span></span><span></span><span></span></span>
     </div>
   </section>
 
-  <!-- 4. Feedback visual: palavra atual destacada -->
+  <!-- 4. Visual feedback: current word highlighting -->
   <section class="card">
-    <h2>A ler agora</h2>
-    <div class="reader" id="reader"><span class="placeholder">O texto aparecerá aqui com a palavra atual destacada durante a leitura.</span></div>
+    <h2>Now reading</h2>
+    <div class="reader" id="reader"><span class="placeholder">The text will appear here with the current word highlighted while reading.</span></div>
   </section>
 
-  <footer>Funciona com a Web Speech API do navegador · As tuas preferências ficam guardadas neste dispositivo</footer>
+  <footer>Powered by your browser's Web Speech API · Your preferences are saved on this device</footer>
 </div>
 
 <script src="src/tts.js"></script>

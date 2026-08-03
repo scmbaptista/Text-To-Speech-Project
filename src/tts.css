@@ -48,7 +48,7 @@
     box-shadow:0 10px 30px rgba(0,0,0,.35);
   }
 
-  /* Área de texto */
+  /* Text area */
   textarea{
     width:100%;min-height:150px;resize:vertical;
     background:var(--panel-2);color:var(--text);
@@ -67,7 +67,7 @@
   }
   .link-btn:hover{text-decoration:underline}
 
-  /* Controlos */
+  /* Controls */
   .controls{display:grid;gap:16px}
   .field label{
     display:flex;justify-content:space-between;
@@ -87,7 +87,7 @@
   .sliders{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
   @media (max-width:560px){.sliders{grid-template-columns:1fr}}
 
-  /* Botões */
+  /* Buttons */
   .actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
   .btn{
     display:inline-flex;align-items:center;gap:9px;
@@ -107,7 +107,7 @@
   .btn-stop{background:rgba(248,81,73,.15);color:var(--danger);border:1px solid rgba(248,81,73,.4)}
   .btn-stop:hover:not(:disabled){background:rgba(248,81,73,.25)}
 
-  /* Indicador de estado */
+  /* Status indicator */
   .status{
     display:flex;align-items:center;justify-content:center;gap:10px;
     margin-top:16px;font-size:.9rem;color:var(--muted);min-height:24px;
@@ -128,7 +128,7 @@
   .eq span:nth-child(4){animation-delay:.45s}
   @keyframes eq{0%,100%{height:5px}50%{height:18px}}
 
-  /* Painel de leitura com destaque */
+  /* Reading panel with highlighting */
   .reader{
     background:var(--panel-2);border:1px solid var(--border);border-radius:12px;
     padding:18px;font-size:1.05rem;line-height:1.9;max-height:260px;overflow-y:auto;
